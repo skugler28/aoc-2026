@@ -21,12 +21,12 @@ if [[ "$mode" != "test" && "$mode" != "-p" ]]; then
 fi
 
 printf -v padded_day '%02d' "$day"
-entrypoint="$script_dir/adventofcode${padded_day}/index.js"
+entrypoint="$script_dir/adventofcode${padded_day}/index.ts"
 
-[[ -f "$entrypoint" ]] || { echo "Nicht gefunden: adventofcode${padded_day}/index.js" >&2; exit 1; }
+[[ -f "$entrypoint" ]] || { echo "Nicht gefunden: adventofcode${padded_day}/index.ts" >&2; exit 1; }
 
 if [[ "$mode" == "-p" ]]; then
-    node "$entrypoint"
+    node "$script_dir/node_modules/tsx/dist/cli.mjs" "$entrypoint"
 else
-    node "$entrypoint" -test
+    node "$script_dir/node_modules/tsx/dist/cli.mjs" "$entrypoint" -test
 fi

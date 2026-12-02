@@ -1,6 +1,6 @@
-function solvePart2(lines) {
+export default function solvePart2(lines: string[]) {
     // TODO: Loesung fuer Teil 2
     return 'noch nicht geloest';
 }
 
-module.exports = solvePart2;
+

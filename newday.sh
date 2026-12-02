@@ -40,12 +40,12 @@ folder_path="$script_dir/$folder_name"
 mkdir "$folder_path"
 touch "$folder_path/input.txt" "$folder_path/test_input.txt"
 
-cat > "$folder_path/index.js" <<'EOF'
-const fs = require('node:fs');
-const path = require('node:path');
+cat > "$folder_path/index.ts" <<'EOF'
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 
-const solvePart1 = require('./solution1');
-const solvePart2 = require('./solution2');
+import solvePart1 from './solution1';
+import solvePart2 from './solution2';
 
 const useTestInput = process.argv.includes('-test');
 const inputFile = useTestInput ? 'test_input.txt' : 'input.txt';
@@ -58,22 +58,22 @@ console.log(`Teil 1: ${solvePart1(lines)}`);
 console.log(`Teil 2: ${solvePart2(lines)}`);
 EOF
 
-cat > "$folder_path/solution1.js" <<'EOF'
-function solvePart1(lines) {
+cat > "$folder_path/solution1.ts" <<'EOF'
+export default function solvePart1(lines: string[]) {
     // TODO: Loesung fuer Teil 1
     return 'noch nicht geloest';
 }
 
-module.exports = solvePart1;
+
 EOF
 
-cat > "$folder_path/solution2.js" <<'EOF'
-function solvePart2(lines) {
+cat > "$folder_path/solution2.ts" <<'EOF'
+export default function solvePart2(lines: string[]) {
     // TODO: Loesung fuer Teil 2
     return 'noch nicht geloest';
 }
 
-module.exports = solvePart2;
+
 EOF
 
 git -C "$script_dir" add -- "$folder_name"
@@ -81,5 +81,5 @@ git -C "$script_dir" commit -m "Add AoC day $padded_day scaffold" -- "$folder_na
 
 echo "AoC-Tag $padded_day wurde in '$folder_name' angelegt."
 echo "Commit wurde erstellt. Push bitte separat ausfuehren."
-echo "Test: node \"$folder_name/index.js\" -test"
-echo "Echt: node \"$folder_name/index.js\""
+echo "Test: run $day"
+echo "Echt: run $day -p"

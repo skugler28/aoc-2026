@@ -1,8 +1,8 @@
-const fs = require('node:fs');
-const path = require('node:path');
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 
-const solvePart1 = require('./solution1');
-const solvePart2 = require('./solution2');
+import solvePart1 from './solution1';
+import solvePart2 from './solution2';
 
 const useTestInput = process.argv.includes('-test');
 const inputFile = useTestInput ? 'test_input.txt' : 'input.txt';
