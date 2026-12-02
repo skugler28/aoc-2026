@@ -36,5 +36,5 @@ folder_name="adventofcode$padded_day"
 
 git -C "$script_dir" add -- "$folder_name"
 git -C "$script_dir" commit -m "finished and working - day $padded_day"
-git -C "$script_dir" push
+git -C "$script_dir" push origin main
 echo "Fertige Loesung fuer AoC-Tag $padded_day wurde gepusht."
