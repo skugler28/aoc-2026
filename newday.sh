@@ -59,18 +59,18 @@ console.log(`Teil 2: ${solvePart2(lines)}`);
 EOF
 
 cat > "$folder_path/solution1.ts" <<'EOF'
-export default function solvePart1(lines: string[]) {
+export default function solvePart1(lines: string[]): number {
     // TODO: Loesung fuer Teil 1
-    return 'noch nicht geloest';
+    return 0;
 }
 
 
 EOF
 
 cat > "$folder_path/solution2.ts" <<'EOF'
-export default function solvePart2(lines: string[]) {
+export default function solvePart2(lines: string[]): number {
     // TODO: Loesung fuer Teil 2
-    return 'noch nicht geloest';
+    return 0;
 }
 
 
