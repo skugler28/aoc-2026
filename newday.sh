@@ -80,6 +80,7 @@ git -C "$script_dir" add -- "$folder_name"
 git -C "$script_dir" commit -m "Add AoC day $padded_day scaffold" -- "$folder_name"
 
 echo "AoC-Tag $padded_day wurde in '$folder_name' angelegt."
-echo "Commit wurde erstellt. Push bitte separat ausfuehren."
+git -C "$script_dir" push origin main
+echo "Commit wurde erstellt. Push wurde durchgeführt."
 echo "Test: run $day"
 echo "Echt: run $day -p"
